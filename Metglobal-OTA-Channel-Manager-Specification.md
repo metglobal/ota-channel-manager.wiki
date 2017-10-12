@@ -1,4 +1,4 @@
-# Channel Manager OTA-XML API (v1.0.9)
+# Channel Manager OTA-XML API (v1.1)
 
 ## Introduction
 
@@ -280,74 +280,121 @@ All restriction updates will be sent through using the **RestrictionStatus** nod
 
 Metglobal will be able to pull the available rate plans and room types from the demand partner system to update it in the setup for mapping. The same service is also used to retrieve rate for room type and rate plan service.
 
- ### Sample Request with All Rate Plan
+ ### Sample Request with All Rate Plans
 
      <OTA_HotelRatePlanRQ EchoToken="5f2c4c6b-642f-4d07-ad9c-02e5b5cdaa29"
     PrimaryLangID="en-us" Target="Test" TimeStamp="2014-12-19T16:09:15"
     Version="2.000" xmlns="http://www.opentravel.org/OTA/2003/05">
-        <RatePlans>
-            <RatePlan>
-                <HotelRef HotelCode="XXXXX" />
-            </RatePlan>
-        </RatePlans>
-    </OTA_HotelRatePlanRQ>
+	<RatePlans>
+	    <RatePlan>
+		<HotelRef HotelCode="43" />
+		    </RatePlan>
+			</RatePlans>
+		            </OTA_HotelRatePlanRQ>
 
  ### Sample Response
-     <OTA_HotelRatePlanRS EchoToken="bcb4c36a-0420-4446-8a3b-58db1a813e99"
-    TimeStamp="2015-04- 01T05:10:14.4752569-04:00" Target="Test" Version="2.000" TransactionIdentifier="111111"
-     xmlns="http://www.opentravel.org/OTA/2003/05">
-     <Success />
-     <RatePlans HotelCode="XXXX">
-      <RatePlan CurrencyCode="USD" RatePlanCode="RP1" RatePlanNotifType="New">
-   <Rates>
-        <Rate InvCode="Single Room" InvTypeCode="KHWS" BaseOccupancy="1" MinOccupancy="1" MaxOccupancy="1" />
-        <Rate InvCode="Double Room" InvTypeCode="KQQN" BaseOccupancy="2" MinOccupancy="1" ChildOccupancy=“1” 
-    MaxOccupancy="2" />
-       </Rates>
-    </RatePlan>
-      <RatePlan CurrencyCode="USD" RatePlanCode="RP3" RatePlanNotifType="New">
-       <Rates>
-        <Rate InvCode="Single Room" InvTypeCode="KHWS" BaseOccupancy="1" MinOccupancy="1" MaxOccupancy="1" />
-        <Rate InvCode="Double Room" InvTypeCode="KQQN" BaseOccupancy="2" MinOccupancy="1" ChildOccupancy=“1” 
-     MaxOccupancy="2" />
-        </Rates>
-      </RatePlan>
-     </RatePlans>
-     </OTA_HotelRatePlanRS>
+    <OTA_HotelRatePlanRS xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.0" TimeStamp="2017-10-12T16:15:23+0300" EchoToken="5f2c4c6b-642f-4d07-ad9c-02e5b5cdaa29">
+            <default:Success>true</default:Success>
+            <default:RatePlans>
+                <RatePlan RatePlanCode="211" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Greatest Standard Twin Mountain View" InvTypeCode="111" BaseOccupancy="2" MinOccupancy="2" MaxOccupancy="3" ChildOccupancy="2"/>
+                        <Rate InvCode="Standard Single Room Free Wifi" InvTypeCode="112" BaseOccupancy="1" MinOccupancy="1" MaxOccupancy="1" ChildOccupancy="0"/>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" BaseOccupancy="2" MinOccupancy="1" MaxOccupancy="3" ChildOccupancy="2"/>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>RO net refundable</Text>
+                    </Description>
+                </RatePlan>
+                <RatePlan RatePlanCode="256" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Greatest Standard Twin Mountain View" InvTypeCode="111" BaseOccupancy="2" MinOccupancy="2" MaxOccupancy="3" ChildOccupancy="2"/>
+                        <Rate InvCode="Standard Single Room Free Wifi" InvTypeCode="112" BaseOccupancy="1" MinOccupancy="1" MaxOccupancy="1" ChildOccupancy="0"/>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" BaseOccupancy="2" MinOccupancy="1" MaxOccupancy="3" ChildOccupancy="2"/>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>BB SALE refundable</Text>
+                    </Description>
+                </RatePlan>
+                <RatePlan RatePlanCode="269" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Greatest Standard Twin Mountain View" InvTypeCode="111" BaseOccupancy="2" MinOccupancy="2" MaxOccupancy="3" ChildOccupancy="2"/>
+                        <Rate InvCode="Standard Single Room Free Wifi" InvTypeCode="112" BaseOccupancy="1" MinOccupancy="1" MaxOccupancy="1" ChildOccupancy="0"/>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" BaseOccupancy="2" MinOccupancy="1" MaxOccupancy="3" ChildOccupancy="2"/>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>RO net refundable</Text>
+                    </Description>
+                </RatePlan>
+            </default:RatePlans>
+        </OTA_HotelRatePlanRS>
 
 ## Rate Update (OTA_HotelRateAmountNotifRQ)
 
 Each OTA_HotelRateAmountNotifRQ message contains a single RateAmountMessages element which indicates the hotel to update using the RateAmountMessages/@HotelCode attribute. The RateAmountMessages/RateAmountMessage elements will contain the updates to process over a date range. There can be several RateAmountMessage updates per request, however each request will be limited to one hotel.
 
-###  Sample Request
-     <OTA_HotelRateAmountNotifRQ
-    xmlns="http://www.opentravel.org/OTA/2003/05"
-    TimeStamp="2016-08-21T20:06:34+0000" Version="1.0" EchoToken="abc123">
-      <RateAmountMessages HotelCode="1">
-    <RateAmountMessage>
-          <StatusApplicationControl InvTypeCode="1" RatePlanCode="1" Start="2017-01-01" End="2017-01-01"/>
-           <Rates>
-            <Rate>
-              <BaseByGuestAmts>
-                <BaseByGuestAmt AgeQualifyingCode="10" AmountAfterTax="124.00"/>
-              </BaseByGuestAmts>
-              <AdditionalGuestAmounts>
-                <AdditionalGuestAmount AgeQualifyingCode="10" Amount="20"/>
-                <AdditionalGuestAmount AgeQualifyingCode="8" Amount="10"/>
-              </AdditionalGuestAmounts>
-            </Rate>
-          </Rates>
-        </RateAmountMessage>
-      </RateAmountMessages>
-    </OTA_HotelRateAmountNotifRQ>
+###  Sample Request for specific rate plans
+     
+    <OTA_HotelRatePlanRQ EchoToken="d8d8d05a-5789-4323-915d-1babeb1b9915"
+    Target="Test" TimeStamp="2017-01-05T13:48:50" Version="2.000"
+            xmlns="http://www.opentravel.org/OTA/2003/05">
+            <RatePlans>
+                <RatePlan>
+                    <DateRange Start="2017-02-01" End="2017-03-03" />
+                    <RatePlanCandidates>
+                        <RatePlanCandidate RatePlanCode="211" />
+                        <RatePlanCandidate RatePlanCode="256" />
+                        <RatePlanCandidate RatePlanCode="269" />
+                    </RatePlanCandidates>
+                    <HotelRef ChainCode="" BrandCode="" HotelCode="43" />
+                </RatePlan>
+            </RatePlans>
+        </OTA_HotelRatePlanRQ>
 
 ###  Sample Response:
 
-     <OTA_HotelRateAmountNotifRS
-    xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.0" TimeStamp="2005-08-01T09:30:47+08:00" 
-    EchoToken="abc123">
-      <Success/>
-    </OTA_HotelRateAmountNotifRS>
+    <OTA_HotelRatePlanRS
+            xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.0" TimeStamp="2017-10-12T14:56:04+0300" EchoToken="d8d8d05a-5789-4323-915d-1babeb1b9915">
+            <default:Success>true</default:Success>
+            <default:RatePlans>
+                <RatePlan RatePlanCode="211" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" Start="2017-12-01" End="2017-12-01">
+                            <BaseByGuestAmts>
+                                <BaseByGuestAmt AmountAfterTax="100" AmountBeforeTax="85.71" NumberOfGuests="2" AgeQualifyingCode="10"/>
+                                <BaseByGuestAmt AmountAfterTax="0" AmountBeforeTax="-9.52" NumberOfGuests="3" AgeQualifyingCode="10"/>
+                                <BaseByGuestAmt AmountAfterTax="90" AmountBeforeTax="76.19" NumberOfGuests="1" AgeQualifyingCode="8"/>
+                                <BaseByGuestAmt AmountAfterTax="80" AmountBeforeTax="66.67" NumberOfGuests="2" AgeQualifyingCode="10"/>
+                                <BaseByGuestAmt AmountAfterTax="70" AmountBeforeTax="57.14" NumberOfGuests="2" AgeQualifyingCode="10"/>
+                                <BaseByGuestAmt AmountAfterTax="70" AmountBeforeTax="57.14" NumberOfGuests="1" AgeQualifyingCode="8"/>
+                            </BaseByGuestAmts>
+                            <AdditionalGuestAmounts>
+                                <AdditionalGuestAmount AgeQualifyingCode="8" Amount="80"/>
+                            </AdditionalGuestAmounts>
+                        </Rate>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>RO net refundable</Text>
+                    </Description>
+                </RatePlan>
+                <RatePlan RatePlanCode="256" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" Start="2017-12-01" End="2017-12-01"/>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>BB SALE refundable</Text>
+                    </Description>
+                </RatePlan>
+                <RatePlan RatePlanCode="269" CurrencyCode="EUR" RatePlanNotifType="New">
+                    <Rates>
+                        <Rate InvCode="Economic Triple Room" InvTypeCode="158" Start="2017-12-01" End="2017-12-01"/>
+                    </Rates>
+                    <Description Name="Short Description">
+                        <Text>RO net refundable</Text>
+                    </Description>
+                </RatePlan>
+            </default:RatePlans>
+        </OTA_HotelRatePlanRS>
 
 ## Manage Rates (OTA_HotelRatePlanNotifRQ)
 
