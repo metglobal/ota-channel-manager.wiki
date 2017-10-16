@@ -75,20 +75,18 @@ Metglobal partners will be provided with a single username and password for rese
  
 Metglobal will send a OTA_HotelAvailRQ to retrieve a list of available rooms and rates. The connected channel should return a list of room stays with all active room and rate combinations for the hotel.
 
- Sample Request
-     <OTA_HotelAvailRQ xmlns="http://www.opentravel.org/OTA/2003/05"
-    Version="1.0" TimeStamp="2016-08-21T19:35:14+0000"
-    EchoToken="badf134134" AvailRatesOnly="true">
-        <AvailRequestSegments>
-             <AvailRequestSegment AvailReqType="Room">
-                <HotelSearchCriteria>
-                    <Criterion>
-                         <HotelRef HotelCode="1" />
-                    </Criterion>
-                </HotelSearchCriteria>
-            </AvailRequestSegment>
-         </AvailRequestSegments>
-    </OTA_HotelAvailRQ>
+### Sample Request:
+         <OTA_HotelAvailRQ xmlns="http://www.opentravel.org/OTA/2003/05" Version="1.0" TimeStamp="2016-08-21T19:35:14+0000" EchoToken="badf134134" AvailRatesOnly="true">
+            <AvailRequestSegments>
+                <AvailRequestSegment AvailReqType="Room">
+                    <HotelSearchCriteria>
+                        <Criterion>
+                             <HotelRef HotelCode="1" />
+                        </Criterion>
+                    </HotelSearchCriteria>
+                </AvailRequestSegment>
+             </AvailRequestSegments>
+        </OTA_HotelAvailRQ>
 
     ### Sample Response
 
