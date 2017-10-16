@@ -88,7 +88,7 @@ Metglobal will send a OTA_HotelAvailRQ to retrieve a list of available rooms and
              </AvailRequestSegments>
         </OTA_HotelAvailRQ>
 
-    ### Sample Response
+### Sample Response
 
     <OTA_HotelAvailRS xmlns="http://www.opentravel.org/OTA/2003/05"```
     Version="1.0" TimeStamp="2016-12-28T10:48:34+0300" EchoToken="fb57388d">```
@@ -148,7 +148,7 @@ Metglobal will send a OTA_HotelAvailRQ to retrieve a list of available rooms and
 ## Get Availability and Restrictions (OTA_HotelAvailGetRQ):
 It is possible to use OTA_HotelRatePlanRQ, OTA_HotelAvailGetRQ request to get rates, availability and restriction from Metglobal.
 
- Sample Request:
+### Sample Request:
 
      <OTA_HotelAvailGetRQ EchoToken="AAAAAA" TimeStamp="2015-01-30T16:09:21"
     Target="Test" Version="2.000"
@@ -308,21 +308,19 @@ Metglobal will be able to pull the available rate plans and room types from the 
 
 ### Sample Request for Specific Rate Plans
 
- <OTA_HotelRatePlanRQ EchoToken="d8d8d05a-5789-4323-915d-1babeb1b9915"
-    Target="Test" TimeStamp="2017-01-05T13:48:50" Version="2.000"
-            xmlns="http://www.opentravel.org/OTA/2003/05">
-            <RatePlans>
-                <RatePlan>
-                    <DateRange Start="2017-02-01" End="2017-03-03" />
-                    <RatePlanCandidates>
-                        <RatePlanCandidate RatePlanCode="211" />
-                        <RatePlanCandidate RatePlanCode="256" />
-                        <RatePlanCandidate RatePlanCode="269" />
-                    </RatePlanCandidates>
-                    <HotelRef ChainCode="" BrandCode="" HotelCode="43" />
-                </RatePlan>
-            </RatePlans>
-        </OTA_HotelRatePlanRQ>
+      <OTA_HotelRatePlanRQ EchoToken="d8d8d05a-5789-4323-915d-1babeb1b9915" Target="Test" TimeStamp="2017-01-05T13:48:50" Version="2.000" xmlns="http://www.opentravel.org/OTA/2003/05">
+                <RatePlans>
+                    <RatePlan>
+                        <DateRange Start="2017-02-01" End="2017-03-03" />
+                        <RatePlanCandidates>
+                            <RatePlanCandidate RatePlanCode="211" />
+                            <RatePlanCandidate RatePlanCode="256" />
+                            <RatePlanCandidate RatePlanCode="269" />
+                        </RatePlanCandidates>
+                        <HotelRef ChainCode="" BrandCode="" HotelCode="43" />
+                    </RatePlan>
+                </RatePlans>
+            </OTA_HotelRatePlanRQ>
 
 ###  Sample Response:
 
@@ -413,7 +411,7 @@ Room rate, child rate, single use rate (if applicable), extra adult, updates are
 
 Metglobal can update either amountaftertax or amountbeforetax however not both same time. Please note that tax info should have been pre-defined on Metglobal Compass before working on production environment for each hotel working with tax excluded rates.
 
- Successful Request
+### Successful Request
 
      <OTA_HotelRatePlanNotifRQ Version="2.000"
     EchoToken="5365e6d5-3a12-4579-bf7a-87b25c7a26fe" TimeStamp="2015-03-17T07:29:18" Target="Test" MessageContentCode="8"
