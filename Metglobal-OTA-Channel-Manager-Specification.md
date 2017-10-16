@@ -21,11 +21,11 @@ HDB XML API is based on sets of Open Travel Alliance (OTA) compliant messages th
 Metglobal HDB XML API is based on SOAP principles. Each request must have a security header for authentication and a body which includes OTA message.
 
 ## Request URL:
-http://api.met.ms/ota/ - Testing Environment 
-https://api.metglobal.com/ota/ - Production Environment
+    http://api.met.ms/ota/ - Testing Environment 
+    https://api.metglobal.com/ota/ - Production Environment
 
 ## Content-Type:
-Request Content-Type is text/xml
+    Request Content-Type: text/xml
 
 Metglobal provides single username (integer based) and password (hashed secure key) for each partner. This combination is being provided for all hotels.
 
@@ -282,13 +282,14 @@ Metglobal will be able to pull the available rate plans and room types from the 
 
  ### Sample Request with All Rate Plans
 
-    <OTA_HotelRatePlanRQ EchoToken="5f2c4c6b-642f-4d07-ad9c-02e5b5cdaa29" PrimaryLangID="en-us" Target="Test" TimeStamp="2014-12-19T16:09:15" Version="2.000" xmlns="http://www.opentravel.org/OTA/2003/05">
-    	<RatePlans>
-	    	<RatePlan>
-     			<HotelRef HotelCode="71" />
-	    	</RatePlan>
-    	</RatePlans>
-    </OTA_HotelRatePlanRQ>
+        <OTA_HotelRatePlanRQ EchoToken="5f2c4c6b-642f-4d07-ad9c-02e5b5cdaa29" PrimaryLangID="en-us" Target="Test" 
+    TimeStamp="2014-12-19T16:09:15" Version="2.000" xmlns="http://www.opentravel.org/OTA/2003/05">
+        	<RatePlans>
+    	    	<RatePlan>
+         			<HotelRef HotelCode="71" />
+    	    	</RatePlan>
+         	</RatePlans>
+        </OTA_HotelRatePlanRQ>
 
  ### Sample Response
     
